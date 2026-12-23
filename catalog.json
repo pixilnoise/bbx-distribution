@@ -1,5 +1,43 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:00:00Z",
-  "products": []
+  "updatedAt": "2026-12-24T00:01:00Z",
+  "products": [
+    {
+      "id": "bbx-online-test",
+      "name": "BBX Online Test",
+      "summary": {
+        "ja": "配信テスト専用。DAWでは使えません。専用フォルダに導入してください。",
+        "en": "Test data only. Install outside DAW scan paths."
+      },
+      "description": {
+        "ja": "配信テスト専用。DAWでは使えません。専用フォルダに導入してください。",
+        "en": "Test data only. Install outside DAW scan paths."
+      },
+      "category": "Utility",
+      "version": "1.0.0",
+      "visibility": "public",
+      "testPackage": true,
+      "releaseNotes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "notes": {
+            "ja": "初回導入テスト",
+            "en": "Install test"
+          }
+        }
+      ],
+      "packages": [
+        {
+          "os": "windows",
+          "arch": "x64",
+          "format": "VST3",
+          "minOs": "Windows 10",
+          "url": "https://github.com/pixilnoise/bbx-distribution/releases/download/bbx-online-test-v1.0.0/bbx-online-test-1.0.0-windows-x64.zip",
+          "size": 540,
+          "sha256": "caa751d177a1f5726e086aca8ab19f10f7c597e87bff83c2af5a65352c79412c"
+        }
+      ]
+    }
+  ]
 }
