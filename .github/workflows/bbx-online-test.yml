@@ -1,0 +1,43 @@
+name: BBX online test packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bbx-online-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish and verify inert test data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: pixilnoise/bbx-distribution
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import io,zipfile
+          for i,v in enumerate(['1.0.0','1.1.0']):
+           tag='bbx-online-test-v'+v
+           f='bbx-online-test-'+v+'-windows-x64.zip'
+           url='https://github.com/pixilnoise/bbx-distribution/releases/download/'+tag+'/'+f
+           b=io.BytesIO()
+           with zipfile.ZipFile(b,'w') as z:
+            for path in ['x86_64-win/BBX Online Test.vst3','Resources/version.txt']+['Resources/update.txt']*i:
+             z.writestr(zipfile.ZipInfo('BBX Online Test.vst3/Contents/'+path,(2026,12,24,0,0,0)), 'BBX online test '+v+' - text only. Not a plugin. Do not scan in a DAW.\n')
+           open(f,"xb").write(b.getvalue())
+          PY
+          echo 'caa751d177a1f5726e086aca8ab19f10f7c597e87bff83c2af5a65352c79412c  bbx-online-test-1.0.0-windows-x64.zip' | sha256sum -c -
+          if ! gh release view bbx-online-test-v1.0.0 >/dev/null 2>&1; then
+            gh release create bbx-online-test-v1.0.0 bbx-online-test-1.0.0-windows-x64.zip --target "$GITHUB_SHA" --prerelease --title 'BBX Online Test 1.0.0' --notes 'Text-only test fixture for BBX Manager. Not a working VST. Keep outside DAW scan folders.'
+          fi
+          curl -fsSL --retry 5 --retry-all-errors 'https://github.com/pixilnoise/bbx-distribution/releases/download/bbx-online-test-v1.0.0/bbx-online-test-1.0.0-windows-x64.zip' -o downloaded
+          cmp bbx-online-test-1.0.0-windows-x64.zip downloaded
+          echo 'fe754ffbbe69bac670a6c572c06a6f884282ef05e8c1d31af6be7d89df96eed3  bbx-online-test-1.1.0-windows-x64.zip' | sha256sum -c -
+          if ! gh release view bbx-online-test-v1.1.0 >/dev/null 2>&1; then
+            gh release create bbx-online-test-v1.1.0 bbx-online-test-1.1.0-windows-x64.zip --target "$GITHUB_SHA" --prerelease --title 'BBX Online Test 1.1.0' --notes 'Text-only test fixture for BBX Manager. Not a working VST. Keep outside DAW scan folders.'
+          fi
+          curl -fsSL --retry 5 --retry-all-errors 'https://github.com/pixilnoise/bbx-distribution/releases/download/bbx-online-test-v1.1.0/bbx-online-test-1.1.0-windows-x64.zip' -o downloaded
+          cmp bbx-online-test-1.1.0-windows-x64.zip downloaded
